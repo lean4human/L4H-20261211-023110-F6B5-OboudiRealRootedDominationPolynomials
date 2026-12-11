@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023110-F6B5-OboudiRealRootedDominationPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Suppose every complex root of $D(H,x)$ is real. Then there exist a finite simple graph $G$ with vertex set $\\{v_1,\\ldots,v_r\\}$, an integer $t\\geq 0$, and a choice of $m_i\\in\\{1,2\\}$ for every $i$, such that $H$ is isomorphic to the graph obtained by attaching $m_i$ new leaves to each $v_i$ and taking the disjoint union with $t$ isolated vertices. Each new leaf is adjacent only to its assigned base vertex. An empty base graph is allowed.",
+          "title": "Oboudi’s conjecture on graphs with real-rooted domination polynomials",
+          "value": "It would characterize all finite simple graphs with real-rooted ordinary domination polynomials by a local leaf attachment construction, allowing any number of isolated vertices."
+        },
+        "zh": {
+          "statement": "假设 $D(H,x)$ 的每个复根都是实数。则存在有限简单图 $G$，其顶点集为 $\\{v_1,\\ldots,v_r\\}$，并且存在整数 $t\\geq 0$ 及对每个 $i$ 选取的 $m_i\\in\\{1,2\\}$，使得 $H$ 同构于下述图。对每个 $v_i$ 添上 $m_i$ 个新叶顶点，再与 $t$ 个孤立顶点作不交并。每个新叶顶点只与指定的基图顶点相邻。允许基图为空。",
+          "title": "Oboudi 关于支配多项式仅有实根的图的猜想",
+          "value": "它以逐顶点添叶的构造刻画普通支配多项式仅有实根的全部有限简单图，并允许任意多个孤立顶点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Reza Oboudi"
+        ],
+        "locator": "Oboudi’s Conjecture 1 in his 2016 paper, as restated in Conjecture 5.2 of Section 5 on page 14 of the versioned paper by Cosme-Álvarez and Zenteno. The domination polynomial and the leaf attachment construction are defined in Section 4 on pages 9 and 10.",
+        "path": "README.md",
+        "prior_credit": "Mohammad Reza Oboudi proposed the conjecture. José Luis Cosme-Álvarez and Adrián Zenteno restated it and derived a conditional obstruction for odd-order Galois groups.",
+        "revision": "caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
+        "sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904"
+      },
+      "state": "preparing",
+      "target_digest": "9d3be767be5c5a50569540d62bd51d22bb53f1c954eb45442b775b837e5471be"
+    }
+  }
 }

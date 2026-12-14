@@ -24,6 +24,30 @@
           "value": "它以逐顶点添叶的构造刻画普通支配多项式仅有实根的全部有限简单图，并允许任意多个孤立顶点。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 0 gives D = 1. An edgeless graph on n vertices has D = x^n and uses r = 0, t = n. t = 0 covers constructions with no isolated vertices. Disconnected base graphs and disconnected H are admitted.",
+        "correspondence": {
+          "conclusion": "There exist a finite simple G on r vertices, a nonnegative count t of isolates, m_i ∈ {1,2} for each base vertex, and an adjacency-preserving and adjacency-reflecting bijection from H onto their disjoint construction.",
+          "correspondence": "Numbering an arbitrary finite graph gives H on Fin n and preserves D. The Lean sum tags and dependent leaf index express the construction up to graph isomorphism. The isolate block has no incident edges. The README and the same-revision English and Chinese registration agree on each condition.",
+          "definitions": "§4 p. 9, lines 462–469, defines domination and the cardinality-indexed coefficient sum. §4 p. 10, lines 531–534, defines the sunlike graph construction. README.md lines 5 and 13 expand that construction and enumerate the same coefficient sum by subsets.",
+          "hypotheses": "H is an arbitrary finite simple graph. For every complex z with D(H,z) = 0, the imaginary part of z is zero. The connected case on p. 14 and the odd-order application on p. 15 have their own scope.",
+          "reviewer": "site-review-MQdS7GeMDejF2yQiRkWVwKXgHeIuUhwnBg5Up1p6JTA",
+          "scope": "The frozen target formalizes the real-rootedness-to-structure implication of Conjecture 5.2. §4 (9) and §5 pp. 14–15 give the examples and explain the conditional odd-order obstruction. The first-publication clause wording is pending direct inspection of [17].",
+          "source_statement": "Cosme-Álvarez and Zenteno, On the inverse Galois problem for domination polynomials, arXiv:2611.37797v1, §5 p. 14, Conjecture 5.2 and its preceding attribution to [17, Conjecture 1]. Source-0.txt lines 746–753 state the implication. Reference 17 on p. 18 identifies Oboudi's 2016 journal article."
+        },
+        "dependencies": "The equivalence uses finite graph relabeling, finite counting and the elementary characterization of real complex numbers by their imaginary parts. Target.lean imports Mathlib and defines the proposition directly. KaTeX 0.19.1 parsed the frozen math strictly and produced the expected MathML.",
+        "domains": "n, r and t range over the naturals, H and G are finite simple graphs on Fin n and Fin r, and the leaf count function m has values in {1,2} pointwise. The ordinary counting polynomial is evaluated over ℂ.",
+        "evidence": {
+          "audit_sha256": "73865db391f65018879fbf07fccb3122852f9353420b4668f88933603ddc6838",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d1b3bed1770c8f0594a49fc58a45d4bfc310a191d55e4b44f1e2e2a8a781b1f"
+        },
+        "nonvacuity": "K₂ and K₁,₂ have polynomials x(x+2) and x(x²+3x+1), both real-rooted. K₃ fails real-rootedness because x²+3x+3 has negative discriminant.",
+        "preparer": "site-publication-caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
+        "reviewer": "site-review-MQdS7GeMDejF2yQiRkWVwKXgHeIuUhwnBg5Up1p6JTA",
+        "source_sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904",
+        "target_digest": "9d3be767be5c5a50569540d62bd51d22bb53f1c954eb45442b775b837e5471be"
+      },
       "source": {
         "authors": [
           "Mohammad Reza Oboudi"
@@ -34,7 +58,7 @@
         "revision": "caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
         "sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d3be767be5c5a50569540d62bd51d22bb53f1c954eb45442b775b837e5471be"
     }
   }

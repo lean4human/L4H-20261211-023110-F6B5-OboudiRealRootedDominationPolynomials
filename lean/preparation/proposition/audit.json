@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 and Fin 1 occur in the quantified domain. Graphs with several components and graphs with isolated vertices also occur.",
+      "clause": "finite-simple-graph",
+      "conclusion": "An isomorphism out of a numbered graph composes with the original numbering to give the same structural conclusion on the original graph.",
+      "definitions": "SimpleGraph supplies symmetric, loopless adjacency on Fin n. Vertex numbering preserves neighbors and bijectively transports dominating subsets.",
+      "dependencies": "This comparison uses the enumeration of a finite vertex set and invariance of domination under graph isomorphism.",
+      "hypotheses": "Finiteness and simplicity occur in the graph type. The only additional antecedent on H is the root condition in Target.lean line 12.",
+      "nonvacuity": "The domain is inhabited for every n by the graph with no edges. Its domination polynomial is x^n, so it also supplies instances satisfying the antecedent.",
+      "quantifiers": "For every natural n, H ranges over every simple graph on Fin n. Transport along a vertex numbering covers an arbitrary finite vertex set.",
+      "scope_and_credit": "Cosme-Álvarez and Zenteno §4 p. 9 defines the finite simple graph domain. §5 p. 14 lines 755–757 explicitly gives the conjecture for arbitrary finite simple graphs before discussing the connected specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset dominates the empty graph and fails on every nonempty graph. The whole vertex set always passes the test.",
+      "clause": "dominating-subsets",
+      "conclusion": "The filter retains exactly the dominating subsets, so the polynomial sum ranges over the same sets as the manuscript definition.",
+      "definitions": "The left disjunct admits vertices already in S. The right disjunct expresses a neighbor in S through H.Adj v u, exactly the condition on outside vertices.",
+      "dependencies": "Finset.univ and powerset supply each subset once. The classical context makes the finite filter available for the adjacency predicate.",
+      "hypotheses": "The test uses adjacency of H and membership in S. An isolated vertex can satisfy it only through the membership disjunct.",
+      "nonvacuity": "In a two-vertex graph with one edge, either singleton and the full set pass. The empty set fails, so the test distinguishes actual subsets.",
+      "quantifiers": "The powerset enumerates all subsets S. The predicate examines every vertex v, with a witness u in S for each v outside S.",
+      "scope_and_credit": "§4 p. 9, source-0.txt lines 462–464, gives domination by a neighbor in S for every vertex of V outside S. README line 13 and both registered languages use that criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph contributes one X^0 term. An edgeless n-vertex graph contributes only the full-set term X^n. Every H on n vertices contributes a unique degree-n term.",
+      "clause": "ordinary-polynomial",
+      "conclusion": "The resulting D has the ordinary integer counting coefficients embedded in ℂ, so its evaluations test the same complex roots as the manuscript polynomial.",
+      "definitions": "Grouping the monomials X^S.card by S.card yields the source coefficient d_k and gives zero coefficients below the minimum dominating cardinality γ(H).",
+      "dependencies": "The equality follows by grouping a finite sum and using that natural counts embed faithfully in ℂ.",
+      "hypotheses": "This definition sums the ordinary polynomial, including its full multiplicity at zero. The article discusses omitting the factor x^γ(H) for splitting fields and Galois groups on p. 9.",
+      "nonvacuity": "The monic leading term from the full vertex set rules out the identically zero polynomial, including at n = 0 where the polynomial is 1.",
+      "quantifiers": "Each retained subset contributes once. For each k the coefficient counts all retained subsets of size k.",
+      "scope_and_credit": "§4 p. 9, source-0.txt lines 462–472, defines D by the sum from γ(H) through |V(H)|. The frozen manuscript and Lean use its equivalent sum over dominating subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For D = 1 the root statement is vacuous as required by the universal formulation. For D = x^n with n > 0, the only root is the real number zero.",
+      "clause": "all-roots-real",
+      "conclusion": "The outer arrow leads from real-rootedness to the graph representation. The sufficiency direction discussed before Conjecture 5.2 is outside this target.",
+      "definitions": "D.eval z = 0 defines a complex root and z.im = 0 expresses that z lies in the real axis in ℂ.",
+      "dependencies": "The comparison uses the elementary equivalence between lying on the real axis and vanishing imaginary part. Lemma 5.1 serves only as motivation for the article's application.",
+      "hypotheses": "Root multiplicities may be arbitrary. The hypothesis covers zero and every other complex root, with no graph connectivity or Galois-group restriction.",
+      "nonvacuity": "For K₂ the polynomial x(x+2) satisfies the premise. For K₃ the factor x²+3x+3 has discriminant −3, so the premise excludes K₃.",
+      "quantifiers": "For every complex z, the inner implication constrains z if D evaluates to zero there. The resulting universal condition is the sole propositional premise.",
+      "scope_and_credit": "Conjecture 5.2 in §5 p. 14, source-0.txt line 749, begins with the condition that all roots of D(H,x) are real.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers admit t = 0 and r = 0 separately. With r = 0 the universal check on m has an empty domain.",
+      "clause": "base-and-multiplicities",
+      "conclusion": "Every base vertex receives either one or two leaves, with 1 and 2 exhaustive through the per-vertex disjunction.",
+      "definitions": "Fin r numbers the base vertices and m maps each such vertex to its own natural leaf count. Natural t represents a nonnegative integer exactly.",
+      "dependencies": "The base labeling is finite reindexing. Fin (m i) in the next clause gives exactly m i distinct labels for the leaves of vertex i.",
+      "hypotheses": "The base graph is simple and finite by its type. Its edges and connectivity are unrestricted, and the selected m-values may vary in the same witness.",
+      "nonvacuity": "One edgeless base vertex gives K₂ for m = 1 and K₁,₂ for m = 2. Both leaf counts appear in real-rooted examples on p. 14.",
+      "quantifiers": "After H satisfies the antecedent, choose r, t, G and the function m existentially. The values of m are then checked for every i on the same Fin r.",
+      "scope_and_credit": "§5 p. 14, source-0.txt lines 749–753, gives a finite simple G, t ≥ 0 and m_i in {1,2} at every i. §4 p. 10 gives the construction for positive m_i in general.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When t = 0 the isolate summand is empty. When t > 0 every isolate label lacks all neighbors, even inside its own summand.",
+      "clause": "isomorphism-and-isolates",
+      "conclusion": "The relation gives exactly G's base edges and the prescribed leaf edges, along with t isolated vertices. The bijection also forces n = r + Σ_i m_i + t.",
+      "definitions": "The sum tags distinguish base vertices, the dependent sum of leaves and the Fin t isolates. The tags keep the three vertex sets disjoint.",
+      "dependencies": "A bijection preserving and reflecting adjacency is a graph isomorphism. In the source equation the equality denotes the structural graph identification.",
+      "hypotheses": "Every pair with a vertex in the Fin t summand reaches False, regardless of the other vertex. The graph isomorphism uses that relation on the whole sum.",
+      "nonvacuity": "An edge plus one isolated vertex has D = x²(x+2) and corresponds to r = 1, m = 1 and t = 1, exercising the separate isolate summand.",
+      "quantifiers": "A single vertex bijection e exists for the chosen witnesses. For every ordered pair u,v it both preserves and reflects adjacency.",
+      "scope_and_credit": "§5 p. 14, source-0.txt lines 746–753, mentions isolated vertices and displays the disjoint union with tK₁. Proposition 5.3 on p. 15 confirms their contribution is only a power of x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree-one vertices of the original G remain base vertices. Distinct leaves attached to the same parent are independent and every parent receives at least one leaf.",
+      "clause": "pendant-edges",
+      "conclusion": "Each added vertex has exactly one neighbor. All edges between base vertices are reproduced from G, and leaf-to-leaf edges are absent.",
+      "definitions": "A leaf is a dependent pair indexed by its parent leaf.1. Each of the two mixed cases imposes equality with that parent, and every other case involving a leaf yields False.",
+      "dependencies": "Dependent indexing records the parent of each leaf. The symmetric mixed clauses express ordinary undirected edges without needing a separate degree condition.",
+      "hypotheses": "Each leaf tag is distinct from every base tag. When m i = 2 the two finite indices at i give different vertices with the same parent.",
+      "nonvacuity": "The graph K₁,₂ uses both parent-to-leaf orientations and the False leaf-to-leaf branch, with all three vertices participating in the bijection.",
+      "quantifiers": "The surrounding universal pair condition applies to each labeled new leaf and every possible neighbor in either order.",
+      "scope_and_credit": "§4 p. 10, source-0.txt lines 531–534, defines the sunlike graph by attaching m_i new leaves to v_i for each i. This is the construction named in §5 p. 14.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With r > 0, some base vertex has a leaf because every m i is positive. Consequently an edgeless conclusion requires r = 0.",
+      "clause": "empty-base",
+      "conclusion": "For every edgeless H one may use r = 0 and t = n, reducing the representation to isolated vertices and covering H empty as well.",
+      "definitions": "Both Fin r and the dependent sum of leaves are empty for r = 0, making the witness vertex type isomorphic to Fin t alone.",
+      "dependencies": "Every vertex of an edgeless graph must belong to a dominating subset. This and the empty-base evaluation follow directly from the definitions.",
+      "hypotheses": "An edgeless H on n vertices has D = x^n, including D = 1 at n = 0, so every such graph satisfies the real-root premise.",
+      "nonvacuity": "For the single isolated vertex and for edgeless graphs of larger order the root condition holds and the isolate-only representation is necessary.",
+      "quantifiers": "r may equal zero. Then G has empty vertex type, m is an empty function and the per-index condition is vacuous.",
+      "scope_and_credit": "§5 p. 14, source-0.txt lines 746–755, treats isolated vertices and arbitrary finite simple graphs. The empty base is the forced convention for the edgeless cases, inferred from the displayed construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8d1b3bed1770c8f0594a49fc58a45d4bfc310a191d55e4b44f1e2e2a8a781b1f",
+  "repository": "lean4human/L4H-20261211-023110-F6B5-OboudiRealRootedDominationPolynomials",
+  "reviewer_operation": "site-review-MQdS7GeMDejF2yQiRkWVwKXgHeIuUhwnBg5Up1p6JTA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In arXiv:2611.37797v1 §5 p. 14, lines 746–747 credit [17, Conjecture 1], and lines 749–753 state the exact implication and its witnesses. Line 755 identifies the full finite simple graph scope. §4 p. 9 lines 462–469 and p. 10 lines 531–534 supply both definitions, while Proposition 5.3 on p. 15 confirms the interpretation of the isolate term. These fixed passages cover every binder and graph condition of the target. Reference [17] on p. 18, lines 965–966, verifies the bibliographic attribution through the restatement. Direct comparison with Oboudi's 2016 wording remains pending because the index lists no readable primary article for [17].",
+  "source_digest": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904",
+  "target_id": "proposition"
+}

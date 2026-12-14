@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be any finite simple graph.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∀ (n : ℕ) (H : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V(H)$ is dominating if each vertex outside $S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, H.Adj v u))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary domination polynomial is $D(H,x)=\\sum_{S\\,\\text{dominating}} x^{|S|}$.",
+      "id": "ordinary-polynomial",
+      "lean_fragment": "let D : Polynomial ℂ :=\n        Finset.sum\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, H.Adj v u))\n          (fun S => (Polynomial.X : Polynomial ℂ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose every complex root of $D(H,x)$ is real.",
+      "id": "all-roots-real",
+      "lean_fragment": "(∀ z : ℂ, D.eval z = 0 → z.im = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a finite simple graph $G$ with vertex set $\\{v_1,\\ldots,v_r\\}$, an integer $t\\geq 0$, and a choice of $m_i\\in\\{1,2\\}$ for every $i$",
+      "id": "base-and-multiplicities",
+      "lean_fragment": "∃ (r t : ℕ) (G : SimpleGraph (Fin r)) (m : Fin r → ℕ),\n          (∀ i : Fin r, m i = 1 ∨ m i = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $H$ is isomorphic to the graph obtained by attaching $m_i$ new leaves to each $v_i$ and taking the disjoint union with $t$ isolated vertices.",
+      "id": "isomorphism-and-isolates",
+      "lean_fragment": "∃ e : Fin n ≃ (Fin r ⊕ ((Σ i : Fin r, Fin (m i)) ⊕ Fin t)),\n              ∀ u v : Fin n, H.Adj u v ↔\n                (match e u, e v with\n                | Sum.inl i, Sum.inl j => G.Adj i j\n                | Sum.inl i, Sum.inr (Sum.inl leaf) => i = leaf.1\n                | Sum.inr (Sum.inl leaf), Sum.inl j => leaf.1 = j\n                | _, _ => False)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each new leaf is adjacent only to its assigned base vertex.",
+      "id": "pendant-edges",
+      "lean_fragment": "(match e u, e v with\n                | Sum.inl i, Sum.inl j => G.Adj i j\n                | Sum.inl i, Sum.inr (Sum.inl leaf) => i = leaf.1\n                | Sum.inr (Sum.inl leaf), Sum.inl j => leaf.1 = j\n                | _, _ => False)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An empty base graph is allowed.",
+      "id": "empty-base",
+      "lean_fragment": "∃ (r t : ℕ) (G : SimpleGraph (Fin r)) (m : Fin r → ℕ),\n          (∀ i : Fin r, m i = 1 ∨ m i = 2) ∧\n            ∃ e : Fin n ≃ (Fin r ⊕ ((Σ i : Fin r, Fin (m i)) ⊕ Fin t)),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the necessary direction for arbitrary finite simple graphs. A proof would establish that real-rootedness forces the stated structure. A disproof would exhibit a real-rooted domination polynomial from a graph outside that family.",
+      "credit": "Mohammad Reza Oboudi proposed Conjecture 1 in his 2016 Discrete Applied Mathematics paper. José Luis Cosme-Álvarez and Adrián Zenteno attribute the conjecture to him and restate it as Conjecture 5.2 in arXiv:2611.37797v1.",
+      "motivation": "Which finite simple graphs have ordinary domination polynomials with only real roots? A single leaf or a pair of leaves at each base vertex gives examples. The conjecture asks whether every example has that form once isolated vertices are set aside.",
+      "statement": "Suppose every complex root of $D(H,x)$ is real. Then there exist a finite simple graph $G$ with vertex set $\\{v_1,\\ldots,v_r\\}$, an integer $t\\geq 0$, and a choice of $m_i\\in\\{1,2\\}$ for every $i$, such that $H$ is isomorphic to the graph obtained by attaching $m_i$ new leaves to each $v_i$ and taking the disjoint union with $t$ isolated vertices. Each new leaf is adjacent only to its assigned base vertex. An empty base graph is allowed.",
+      "title": "Oboudi’s conjecture on graphs with real-rooted domination polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述适用于任意有限简单图的必要方向。证明将确立实根性所迫使的图结构。反例须给出一个普通支配多项式仅有实根、却不属于该构造族的图。",
+      "credit": "Mohammad Reza Oboudi 在 2016 年发表于《Discrete Applied Mathematics》的论文中提出猜想 1。José Luis Cosme-Álvarez 和 Adrián Zenteno 将猜想归功于 Oboudi，并在 arXiv:2611.37797v1 的猜想 5.2 中重述。",
+      "motivation": "哪些有限简单图的普通支配多项式只有实根？在基图的每个顶点添一个或两个叶顶点就能得到例子。猜想问的是，去掉孤立顶点以后，所有例子是否都具有这种结构。",
+      "statement": "假设 $D(H,x)$ 的每个复根都是实数。则存在有限简单图 $G$，其顶点集为 $\\{v_1,\\ldots,v_r\\}$，并且存在整数 $t\\geq 0$ 及对每个 $i$ 选取的 $m_i\\in\\{1,2\\}$，使得 $H$ 同构于下述图。对每个 $v_i$ 添上 $m_i$ 个新叶顶点，再与 $t$ 个孤立顶点作不交并。每个新叶顶点只与指定的基图顶点相邻。允许基图为空。",
+      "title": "Oboudi 关于支配多项式仅有实根的图的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023110-F6B5-OboudiRealRootedDominationPolynomials",
+  "review_scope": {
+    "boundary_cases": "n = 0 gives D = 1. An edgeless graph on n vertices has D = x^n and uses r = 0, t = n. t = 0 covers constructions with no isolated vertices. Disconnected base graphs and disconnected H are admitted.",
+    "correspondence": {
+      "conclusion": "There exist a finite simple G on r vertices, a nonnegative count t of isolates, m_i ∈ {1,2} for each base vertex, and an adjacency-preserving and adjacency-reflecting bijection from H onto their disjoint construction.",
+      "correspondence": "Numbering an arbitrary finite graph gives H on Fin n and preserves D. The Lean sum tags and dependent leaf index express the construction up to graph isomorphism. The isolate block has no incident edges. The README and the same-revision English and Chinese registration agree on each condition.",
+      "definitions": "§4 p. 9, lines 462–469, defines domination and the cardinality-indexed coefficient sum. §4 p. 10, lines 531–534, defines the sunlike graph construction. README.md lines 5 and 13 expand that construction and enumerate the same coefficient sum by subsets.",
+      "hypotheses": "H is an arbitrary finite simple graph. For every complex z with D(H,z) = 0, the imaginary part of z is zero. The connected case on p. 14 and the odd-order application on p. 15 have their own scope.",
+      "reviewer": "site-review-MQdS7GeMDejF2yQiRkWVwKXgHeIuUhwnBg5Up1p6JTA",
+      "scope": "The frozen target formalizes the real-rootedness-to-structure implication of Conjecture 5.2. §4 (9) and §5 pp. 14–15 give the examples and explain the conditional odd-order obstruction. The first-publication clause wording is pending direct inspection of [17].",
+      "source_statement": "Cosme-Álvarez and Zenteno, On the inverse Galois problem for domination polynomials, arXiv:2611.37797v1, §5 p. 14, Conjecture 5.2 and its preceding attribution to [17, Conjecture 1]. Source-0.txt lines 746–753 state the implication. Reference 17 on p. 18 identifies Oboudi's 2016 journal article."
+    },
+    "dependencies": "The equivalence uses finite graph relabeling, finite counting and the elementary characterization of real complex numbers by their imaginary parts. Target.lean imports Mathlib and defines the proposition directly. KaTeX 0.19.1 parsed the frozen math strictly and produced the expected MathML.",
+    "domains": "n, r and t range over the naturals, H and G are finite simple graphs on Fin n and Fin r, and the leaf count function m has values in {1,2} pointwise. The ordinary counting polynomial is evaluated over ℂ.",
+    "nonvacuity": "K₂ and K₁,₂ have polynomials x(x+2) and x(x²+3x+1), both real-rooted. K₃ fails real-rootedness because x²+3x+3 has negative discriminant.",
+    "preparer": "site-publication-caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
+    "reviewer": "site-review-MQdS7GeMDejF2yQiRkWVwKXgHeIuUhwnBg5Up1p6JTA",
+    "source_sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904",
+    "target_digest": "9d3be767be5c5a50569540d62bd51d22bb53f1c954eb45442b775b837e5471be"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Reza Oboudi"
+    ],
+    "locator": "Oboudi’s Conjecture 1 in his 2016 paper, as restated in Conjecture 5.2 of Section 5 on page 14 of the versioned paper by Cosme-Álvarez and Zenteno. The domination polynomial and the leaf attachment construction are defined in Section 4 on pages 9 and 10.",
+    "path": "README.md",
+    "prior_credit": "Mohammad Reza Oboudi proposed the conjecture. José Luis Cosme-Álvarez and Adrián Zenteno restated it and derived a conditional obstruction for odd-order Galois groups.",
+    "revision": "caf9a0678671c5d7b4906d1b8b3e69087ceb075e",
+    "sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904"
+  },
+  "source_digest": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904",
+  "sources": {
+    "README.md": {
+      "sha256": "efcb71bf5927fe4ddccdbd05f1f3629a3adf01b7f4469c585c2996eba3b19904"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (H : SimpleGraph (Fin n)),\n      let D : Polynomial ℂ :=\n        Finset.sum\n          ((Finset.univ : Finset (Fin n)).powerset.filter\n            (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ u ∈ S, H.Adj v u))\n          (fun S => (Polynomial.X : Polynomial ℂ) ^ S.card)\n      (∀ z : ℂ, D.eval z = 0 → z.im = 0) →\n        ∃ (r t : ℕ) (G : SimpleGraph (Fin r)) (m : Fin r → ℕ),\n          (∀ i : Fin r, m i = 1 ∨ m i = 2) ∧\n            ∃ e : Fin n ≃ (Fin r ⊕ ((Σ i : Fin r, Fin (m i)) ⊕ Fin t)),\n              ∀ u v : Fin n, H.Adj u v ↔\n                (match e u, e v with\n                | Sum.inl i, Sum.inl j => G.Adj i j\n                | Sum.inl i, Sum.inr (Sum.inl leaf) => i = leaf.1\n                | Sum.inr (Sum.inl leaf), Sum.inl j => leaf.1 = j\n                | _, _ => False)\n",
+    "state": "preparing",
+    "target_digest": "9d3be767be5c5a50569540d62bd51d22bb53f1c954eb45442b775b837e5471be"
+  },
+  "target_id": "proposition"
+}
